@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dados Salvos - Calculadora de Orçamento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Dados Salvos</h1>
+    <p class="subtitulo">Aqui estão as movimentações que foram armazenadas.</p>
+  </header>
+
+  <main class="container">
+    <section class="lista">
+      <h2>Movimentações Salvas</h2>
+      <ul id="movimentacoesSalvar"></ul>
+    </section>
+
+    <section class="saldo">
+      <h2>Saldo atual: R$ <span id="saldo">0.00</span></h2>
+      <p>Receitas: R$ <span id="receitaTotal">0.00</span> | Despesas: R$ <span id="despesaTotal">0.00</span></p>
+      <button onclick="window.location.href='index.html'">Voltar</button>
+    </section>
+  </main>
+
+  <footer class="rodape">Feito com ❤ para organizar suas finanças</footer>
+
+  <script>
+    const STORAGE_KEY = 'calculadora_movimentacoes';
+    const movimentacoesSalvarEl = document.getElementById('movimentacoesSalvar');
+    const saldoEl = document.getElementById('saldo');
+    const receitaTotalEl = document.getElementById('receitaTotal');
+    const despesaTotalEl = document.getElementById('despesaTotal');
+
+    const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    if (!dados.length) {
+      movimentacoesSalvarEl.innerHTML = '<li>Nenhuma movimentação armazenada.</li>';
+    } else {
+      dados.forEach(item => {
+        const li = document.createElement('li');
+        li.className = `item ${item.tipo}`;
+        li.textContent = `${item.descricao} - R$ ${item.valor.toFixed(2)} (${item.tipo})`;
+        movimentacoesSalvarEl.appendChild(li);
+      });
+    }
+
+    const receitaTotal = dados.filter(d => d.tipo === 'receita').reduce((acc, d) => acc + d.valor, 0);
+    const despesaTotal = dados.filter(d => d.tipo === 'despesa').reduce((acc, d) => acc + d.valor, 0);
+    saldoEl.textContent = (receitaTotal - despesaTotal).toFixed(2);
+    receitaTotalEl.textContent = receitaTotal.toFixed(2);
+    despesaTotalEl.textContent = despesaTotal.toFixed(2);
+  </script>
+</body>
+</html>

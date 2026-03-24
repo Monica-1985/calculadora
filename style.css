@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f4f8fd; color: #1e293b; min-height: 100vh; }
+.topo { background: #334155; color: #e2e8f0; padding: 2rem; text-align: center; }
+.topo h1 { margin-bottom: .25rem; }
+.subtitulo { font-size: 1rem; opacity: .85; }
+.container { max-width: 760px; margin: 1rem auto; padding: 1rem; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 20px rgba(49, 71, 96, .12); }
+.imagem { text-align: center; margin-bottom: 1rem; }
+.imagem img { width: 100px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.2)); border-radius: 10px; }
+.formulario { display: grid; grid-template-columns: 1fr 1fr 1fr auto auto; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.formulario input, .formulario select, .formulario button { height: 40px; padding: 0 .75rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+.formulario button { background: #2563eb; color: #fff; border-color: #1d4ed8; cursor: pointer; }
+.formulario button:hover { background: #1e40af; }
+.lista h2, .saldo h2 { margin: .5rem 0; }
+#movimentacoes { list-style: none; display: grid; gap: .5rem; }
+.item { display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1; padding: .5rem .75rem; border-radius: 8px; }
+.item.receita { background: #dbeafe; }
+.item.despesa { background: #fee2e2; }
+.item span { margin-right: .75rem; }
+.item .botoes { display: flex; gap: .4rem; }
+.item button { border: none; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.item button.excluir { background: #ef4444; color: white; }
+.mensagem { color: #334155; margin-top: .5rem; }
+.rodape { text-align: center; font-size: .9rem; padding: 1rem; color: #64748b; }
